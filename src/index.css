@@ -1,0 +1,888 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  /* =========================================================================
+     UNNATHI TELERADIOLOGY SIGNATURE DESIGN SYSTEM
+     - Background: Warm Ivory (#F7F5F0) / Soft Slate (#F8FAFC)
+     - Deep Ink Navy: #10263D / #0D2461
+     - Medical Teal & Cyan: #176B73 / #00A8CC / #00C8E8
+     - Refined Brass / Accent: #B08D57
+     - Pure Surface: #FFFFFF
+     - Slate Text: #18212B / #5C6875
+     - Delicate Border: #D7DEE4 / #E2E8F0
+     ========================================================================= */
+  --bg-app: #F7F5F0;
+  --bg-surface: #FFFFFF;
+  --bg-sidebar: #FFFFFF;
+  --bg-sidebar-hover: #EEF8FA;
+  --bg-card: #FFFFFF;
+  --bg-card-subtle: #F9FAFB;
+
+  /* Unnathi Signature Colors */
+  --primary-navy: #10263D;
+  --primary-navy-deep: #0D2461;
+  --primary-navy-light: #1A3D61;
+  --medical-teal: #176B73;
+  --medical-teal-hover: #12555B;
+  --medical-teal-light: #E8F5F6;
+  --unnathi-cyan: #00A8CC;
+  --unnathi-cyan-light: #E0F7FA;
+  --unnathi-cyan-glow: rgba(0, 168, 204, 0.28);
+  --accent-brass: #B08D57;
+  --accent-brass-light: #FBF7F0;
+  --clinical-red: #DC2626;
+  --clinical-emerald: #10B981;
+  --clinical-amber: #F59E0B;
+
+  /* Typography */
+  --text-main: #18212B;
+  --text-primary: #18212B;
+  --text-secondary: #5C6875;
+  --text-muted: #8492A6;
+  --text-light: #A0AEC0;
+
+  /* Borders & Shadows */
+  --border-light: #D7DEE4;
+  --border-strong: #CBD5E1;
+  --border-cyan: rgba(0, 168, 204, 0.4);
+  
+  --shadow-level-1: 0 1px 2px 0 rgba(16, 38, 61, 0.05), 0 0 0 1px rgba(215, 222, 228, 0.5);
+  --shadow-level-2: 0 4px 6px -1px rgba(16, 38, 61, 0.08), 0 2px 4px -1px rgba(16, 38, 61, 0.04), 0 0 0 1px rgba(215, 222, 228, 0.5);
+  --shadow-level-3: 0 20px 25px -5px rgba(16, 38, 61, 0.15), 0 10px 10px -5px rgba(16, 38, 61, 0.04), 0 0 0 1px rgba(215, 222, 228, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code, .font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* =========================================================================
+   UNNATHI ANIMATION UTILITIES & PURPOSEFUL MOTION
+   ========================================================================= */
+
+@keyframes unnathiFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes unnathiSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes unnathiGlowPulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(0, 168, 204, 0); }
+  50% { box-shadow: 0 0 16px rgba(0, 168, 204, 0.45); }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-unnathi-fade-in {
+  animation: unnathiFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-unnathi-slide-up {
+  animation: unnathiSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-glow-pulse {
+  animation: unnathiGlowPulse 2.5s ease-in-out infinite;
+}
+
+/* Staggered lists entrance */
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 40ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 80ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 160ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 200ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 240ms; }
+
+/* Micro interaction on buttons */
+button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+button, a {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* =========================================================================
+   UNNATHI TELERADIOLOGY SIGNATURE DARK SIDEBAR NAVIGATION
+   ========================================================================= */
+
+.dark-sidebar {
+  background: linear-gradient(180deg, #0B192C 0%, #10263D 52%, #0D2D3B 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 4px 0 24px rgba(10, 22, 38, 0.22);
+  color: #E2E8F0;
+}
+
+.dark-sidebar::-webkit-scrollbar-track {
+  background: rgba(15, 34, 56, 0.6);
+}
+
+.dark-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(0, 168, 204, 0.45);
+}
+
+.dark-sidebar::-webkit-scrollbar-thumb:hover {
+  background: #00A8CC;
+}
+
+.dark-sidebar .sidebar-nav-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.nav-executive-btn {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #CBD5E1;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.nav-executive-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  transform: translateX(4px);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.nav-executive-btn.active {
+  background: linear-gradient(90deg, rgba(0, 168, 204, 0.24) 0%, rgba(0, 168, 204, 0.06) 100%);
+  border-left: 3.5px solid #00A8CC !important;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.nav-executive-btn .nav-icon-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94A3B8;
+  transition: all 0.22s ease;
+  flex-shrink: 0;
+}
+
+.nav-executive-btn:hover .nav-icon-box {
+  background: rgba(0, 168, 204, 0.2);
+  border-color: rgba(0, 168, 204, 0.45);
+  color: #38BDF8;
+  transform: scale(1.06);
+}
+
+.nav-executive-btn.active .nav-icon-box {
+  background: linear-gradient(135deg, #00A8CC 0%, #176B73 100%);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(0, 168, 204, 0.35);
+  transform: scale(1.05);
+}
+
+.nav-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #7DD3FC;
+  opacity: 0.78;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  padding: 14px 14px 4px 14px;
+}
+
+.nav-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.16) 0%, transparent 100%);
+}
+
+/* =========================================================================
+   UNNATHI CARDS & PANELS
+   ========================================================================= */
+
+.lux-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  box-shadow: var(--shadow-level-1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.lux-card-interactive {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  box-shadow: var(--shadow-level-1);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.lux-card-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-level-2);
+  border-color: #00A8CC !important;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  box-shadow: var(--shadow-level-1);
+}
+
+/* =========================================================================
+   UNNATHI SIGNATURE BUTTONS
+   ========================================================================= */
+
+.btn-brand, .btn-indigo-solid {
+  background: #10263D !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  border: 1px solid #0D2461 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 3px rgba(16, 38, 61, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.btn-brand:hover, .btn-indigo-solid:hover:not(:disabled) {
+  background: #176B73 !important;
+  border-color: #12555B !important;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px rgba(23, 107, 115, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+.btn-emerald-solid {
+  background: #176B73 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  border: 1px solid #12555B !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 3px rgba(23, 107, 115, 0.2) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.btn-emerald-solid:hover:not(:disabled) {
+  background: #00A8CC !important;
+  border-color: #008AA8 !important;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 14px rgba(0, 168, 204, 0.35) !important;
+}
+
+.btn-amber-outline {
+  background: #FFFBEB !important;
+  border: 1px solid #FCD34D !important;
+  color: #B45309 !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+}
+
+.btn-rose-outline {
+  background: #FEF2F2 !important;
+  border: 1px solid #FECACA !important;
+  color: #DC2626 !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+}
+
+/* =========================================================================
+   STATUS BADGES & INDICATORS
+   ========================================================================= */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-present {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+
+.badge-holiday {
+  background: #E8F5F6;
+  color: #176B73;
+  border: 1px solid #B2E2E6;
+}
+
+.badge-sunday {
+  background: #F8FAFC;
+  color: #5C6875;
+  border: 1px solid #D7DEE4;
+}
+
+.badge-leave {
+  background: #FFFBEB;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+
+.badge-absent {
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+}
+
+.badge-inactive {
+  background: #F1F5F9;
+  color: #5C6875;
+  border: 1px solid #D7DEE4;
+}
+
+/* Brand Emblem Card */
+.guptha-emblem-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(0, 168, 204, 0.3);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.guptha-emblem-card:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.11);
+  box-shadow: 0 6px 20px rgba(0, 168, 204, 0.22);
+  border-color: #38BDF8;
+}
+
+.guptha-logo-badge {
+  position: relative;
+  background: linear-gradient(135deg, #10263D 0%, #176B73 100%);
+  border-radius: 8px;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(16, 38, 61, 0.15);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.guptha-emblem-card:hover .guptha-logo-badge {
+  transform: scale(1.05);
+}
+
+/* Input Focus */
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
+  border-color: #176B73 !important;
+  box-shadow: 0 0 0 3px rgba(23, 107, 115, 0.15) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F5F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #00A8CC;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #10263D;
+}
+
+/* =========================================================================
+   UNNATHI TELERADIOLOGY SPLIT LOGIN PAGE
+   ========================================================================= */
+
+.login-stage-container {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background-color: #F2F7FC;
+  background-image:
+    radial-gradient(at 15% 15%, rgba(56, 189, 248, 0.16) 0px, transparent 50%),
+    radial-gradient(at 85% 85%, rgba(20, 184, 166, 0.14) 0px, transparent 50%),
+    linear-gradient(rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+}
+
+.login-particle-network {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.enterprise-login-split-card {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  min-height: 540px;
+  background: #FFFFFF;
+  border: 1px solid #D7DEE4;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px -10px rgba(16, 38, 61, 0.15), 0 0 0 1px rgba(215, 222, 228, 0.6);
+  display: flex;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.login-brand-panel {
+  flex: 1.15;
+  background: linear-gradient(145deg, #10263D 0%, #0D2461 50%, #176B73 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #FFFFFF;
+}
+
+.login-brand-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.brand-emblem-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.login-form-panel {
+  flex: 1;
+  background: #FFFFFF;
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-field-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #F8FAFC;
+  border: 1.5px solid #D7DEE4;
+  color: #18212B;
+  font-size: 0.92rem;
+  font-weight: 600;
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.login-field-input:hover {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+}
+
+.login-field-input:focus {
+  background: #FFFFFF;
+  border-color: #176B73 !important;
+  box-shadow: 0 0 0 3px rgba(23, 107, 115, 0.15) !important;
+}
+
+.login-submit-btn {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #0D2461;
+  background: #10263D;
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 2px 6px rgba(16, 38, 61, 0.15);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.login-submit-btn:hover:not(:disabled) {
+  background: #176B73;
+  border-color: #12555B;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 14px rgba(23, 107, 115, 0.3);
+}
+
+.login-submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* =========================================================================
+   DISTINCT SECTION COLOR THEMES (UNNATHI TELERADIOLOGY ATTRACTIVE PALETTE)
+   ========================================================================= */
+
+/* Overview: Classic Indigo / Deep Cobalt */
+.theme-overview {
+  --sec-primary: #4F46E5;
+  --sec-light: #EEF2FF;
+  --sec-border: #C7D2FE;
+  --sec-gradient: linear-gradient(135deg, #4F46E5 0%, #3730A3 100%);
+}
+.nav-executive-btn.nav-overview.active {
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.28) 0%, rgba(99, 102, 241, 0.06) 100%) !important;
+  border-left: 4px solid #818CF8 !important;
+  color: #FFFFFF !important;
+}
+.nav-executive-btn.nav-overview:hover .nav-icon-box {
+  background: rgba(99, 102, 241, 0.22);
+  border-color: rgba(129, 140, 248, 0.5);
+  color: #A5B4FC;
+}
+.nav-executive-btn.nav-overview.active .nav-icon-box {
+  background: linear-gradient(135deg, #6366F1 0%, #4338CA 100%) !important;
+  border-color: rgba(165, 180, 252, 0.45) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(99, 102, 241, 0.4);
+}
+
+/* Employees Directory: Medical Teal / Cyan */
+.theme-employees {
+  --sec-primary: #0D9488;
+  --sec-light: #F0FDFA;
+  --sec-border: #99F6E4;
+  --sec-gradient: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+}
+.nav-executive-btn.nav-employees.active {
+  background: linear-gradient(90deg, rgba(20, 184, 166, 0.26) 0%, rgba(20, 184, 166, 0.05) 100%) !important;
+  border-left: 4px solid #2DD4BF !important;
+  color: #FFFFFF !important;
+}
+.nav-executive-btn.nav-employees:hover .nav-icon-box {
+  background: rgba(20, 184, 166, 0.22);
+  border-color: rgba(45, 212, 191, 0.5);
+  color: #5EEAD4;
+}
+.nav-executive-btn.nav-employees.active .nav-icon-box {
+  background: linear-gradient(135deg, #14B8A6 0%, #0F766E 100%) !important;
+  border-color: rgba(94, 234, 212, 0.45) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(20, 184, 166, 0.38);
+}
+
+/* Attendance Register: Sky Blue / Sapphire */
+.theme-attendance {
+  --sec-primary: #0284C7;
+  --sec-light: #F0F9FF;
+  --sec-border: #BAE6FD;
+  --sec-gradient: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+}
+.nav-executive-btn.nav-attendance.active {
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.26) 0%, rgba(14, 165, 233, 0.05) 100%) !important;
+  border-left: 4px solid #38BDF8 !important;
+  color: #FFFFFF !important;
+}
+.nav-executive-btn.nav-attendance:hover .nav-icon-box {
+  background: rgba(14, 165, 233, 0.22);
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #7DD3FC;
+}
+.nav-executive-btn.nav-attendance.active .nav-icon-box {
+  background: linear-gradient(135deg, #0EA5E9 0%, #0369A1 100%) !important;
+  border-color: rgba(125, 211, 252, 0.45) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(14, 165, 233, 0.38);
+}
+
+/* CL & Leave Balance Tracker: Warm Amber */
+.nav-executive-btn.nav-leaves.active {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.25) 0%, rgba(245, 158, 11, 0.05) 100%) !important;
+  border-left: 4px solid #FBBF24 !important;
+  color: #FFFFFF !important;
+}
+.nav-executive-btn.nav-leaves:hover .nav-icon-box {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(251, 191, 36, 0.5);
+  color: #FCD34D;
+}
+.nav-executive-btn.nav-leaves.active .nav-icon-box {
+  background: linear-gradient(135deg, #F59E0B 0%, #B45309 100%) !important;
+  border-color: rgba(252, 211, 77, 0.45) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.38);
+}
+
+/* Biometric Machines & Sync: Violet / Purple */
+.theme-biometric {
+  --sec-primary: #8B5CF6;
+  --sec-light: #F5F3FF;
+  --sec-border: #DDD6FE;
+  --sec-gradient: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+}
+.nav-executive-btn.nav-biometric.active {
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.26) 0%, rgba(139, 92, 246, 0.05) 100%) !important;
+  border-left: 4px solid #A78BFA !important;
+  color: #FFFFFF !important;
+}
+.nav-executive-btn.nav-biometric:hover .nav-icon-box {
+  background: rgba(139, 92, 246, 0.22);
+  border-color: rgba(167, 139, 250, 0.5);
+  color: #C4B5FD;
+}
+.nav-executive-btn.nav-biometric.active .nav-icon-box {
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%) !important;
+  border-color: rgba(196, 181, 253, 0.45) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(139, 92, 246, 0.38);
+}
+
+/* Loans & Deductions: Amber / Gold */
+.theme-loans {
+  --sec-primary: #D97706;
+  --sec-light: #FFFBEB;
+  --sec-border: #FDE68A;
+  --sec-gradient: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+}
+.nav-executive-btn.nav-loans.active {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.26) 0%, rgba(245, 158, 11, 0.05) 100%) !important;
+  border-left: 4px solid #FBBF24 !important;
+  color: #FFFFFF !important;
+}
+.nav-executive-btn.nav-loans:hover .nav-icon-box {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(251, 191, 36, 0.5);
+  color: #FCD34D;
+}
+.nav-executive-btn.nav-loans.active .nav-icon-box {
+  background: linear-gradient(135deg, #D97706 0%, #B45309 100%) !important;
+  border-color: rgba(252, 211, 77, 0.45) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(217, 119, 6, 0.38);
+}
+
+/* Month-End Payroll & Slips: Emerald / Forest */
+.theme-payroll {
+  --sec-primary: #059669;
+  --sec-light: #ECFDF5;
+  --sec-border: #A7F3D0;
+  --sec-gradient: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+.nav-executive-btn.nav-payroll.active {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.26) 0%, rgba(16, 185, 129, 0.05) 100%) !important;
+  border-left: 4px solid #34D399 !important;
+  color: #FFFFFF !important;
+}
+.nav-executive-btn.nav-payroll:hover .nav-icon-box {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #6EE7B7;
+}
+.nav-executive-btn.nav-payroll.active .nav-icon-box {
+  background: linear-gradient(135deg, #10B981 0%, #047857 100%) !important;
+  border-color: rgba(110, 231, 183, 0.45) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.38);
+}
+
+/* Standardized PDF Reports: Royal Blue */
+.nav-executive-btn.nav-reports.active {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.26) 0%, rgba(59, 130, 246, 0.05) 100%) !important;
+  border-left: 4px solid #60A5FA !important;
+  color: #FFFFFF !important;
+}
+.nav-executive-btn.nav-reports:hover .nav-icon-box {
+  background: rgba(59, 130, 246, 0.22);
+  border-color: rgba(96, 165, 250, 0.5);
+  color: #93C5FD;
+}
+.nav-executive-btn.nav-reports.active .nav-icon-box {
+  background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%) !important;
+  border-color: rgba(147, 197, 253, 0.45) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(59, 130, 246, 0.38);
+}
+
+/* Governance: Rose / Crimson */
+.theme-admins {
+  --sec-primary: #E11D48;
+  --sec-light: #FFF1F2;
+  --sec-border: #FECDD3;
+  --sec-gradient: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
+}
+.nav-executive-btn.nav-admins.active {
+  background: linear-gradient(90deg, rgba(244, 63, 94, 0.26) 0%, rgba(244, 63, 94, 0.05) 100%) !important;
+  border-left: 4px solid #FB7185 !important;
+  color: #FFFFFF !important;
+}
+.nav-executive-btn.nav-admins:hover .nav-icon-box {
+  background: rgba(244, 63, 94, 0.22);
+  border-color: rgba(251, 113, 133, 0.5);
+  color: #FDA4AF;
+}
+.nav-executive-btn.nav-admins.active .nav-icon-box {
+  background: linear-gradient(135deg, #F43F5E 0%, #BE123C 100%) !important;
+  border-color: rgba(253, 164, 175, 0.45) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(244, 63, 94, 0.38);
+}
+
+/* Top Section Header Banner with Icon & Accent Pill */
+.section-header-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: var(--shadow-level-1);
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
+.section-header-banner::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--sec-primary, #0D9488);
+}
+
+/* =========================================================================
+   ATTRACTIVE LIGHT COLORED ARCHITECTURAL GRID & AMBIENT BUBBLE STAGE
+   ========================================================================= */
+
+.workspace-grid-bg {
+  background-color: #F3F8FD;
+  background-image:
+    radial-gradient(at 12% 18%, rgba(56, 189, 248, 0.18) 0px, transparent 48%),
+    radial-gradient(at 88% 14%, rgba(99, 102, 241, 0.12) 0px, transparent 45%),
+    radial-gradient(at 78% 86%, rgba(20, 184, 166, 0.16) 0px, transparent 50%),
+    radial-gradient(at 22% 84%, rgba(14, 165, 233, 0.11) 0px, transparent 45%),
+    linear-gradient(rgba(14, 165, 233, 0.085) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 165, 233, 0.085) 1px, transparent 1px),
+    linear-gradient(rgba(99, 102, 241, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.055) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    32px 32px,
+    32px 32px,
+    160px 160px,
+    160px 160px;
+  background-attachment: fixed;
+}
+
+/* Subtle Sidebar Ambient Bubbles */
+.sidebar-particle-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle-speck {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(125, 211, 252, 0.45), rgba(0, 168, 204, 0.08));
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  animation: floatGentle 7s ease-in-out infinite;
+}
+
+.speck-1 {
+  width: 16px;
+  height: 16px;
+  top: 16%;
+  right: 18px;
+  animation-delay: 0s;
+}
+
+.speck-2 {
+  width: 10px;
+  height: 10px;
+  bottom: 26%;
+  left: 16px;
+  animation-delay: 2.2s;
+}
+
+.speck-3 {
+  width: 7px;
+  height: 7px;
+  bottom: 12%;
+  right: 26px;
+  animation-delay: 4s;
+}
