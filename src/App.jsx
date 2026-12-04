@@ -1,7 +1,7 @@
 import { ParticleBackground } from './ParticleBackground';
 import { DEFAULT_STANDALONE_EMPLOYEES, DEFAULT_STANDALONE_DASHBOARD, DEFAULT_STANDALONE_ADMINS } from './mockData';
 import * as XLSX from 'xlsx';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Users,
   Clock,
@@ -86,9 +86,12 @@ export default function App() {
 
   // Active Navigation Tab
   const [activeTab, setActiveTab] = useState('overview');
+  const mainScrollRef = useRef(null);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (mainScrollRef.current) {
+      mainScrollRef.current.scrollTop = 0;
+    }
   }, [activeTab]);
 
   // Executive Dashboard Overview State
@@ -1532,10 +1535,10 @@ export default function App() {
   }
 
   return (
-    <div className="workspace-grid-bg" style={{ display: 'flex', minHeight: '100vh', position: 'relative' }}>
+    <div className="workspace-grid-bg" style={{ display: 'flex', position: 'relative' }}>
       <ParticleBackground />
       {/* ================= LEFT SIDEBAR (GUPTHA OFFSET PRINTERS BESPOKE EXECUTIVE SUITE) ================= */}
-      <div className="dark-sidebar" style={{ width: '280px', display: 'flex', flexDirection: 'column', flexShrink: 0, position: 'relative', zIndex: 3 }}>
+      <div className="dark-sidebar" style={{ width: '276px', height: '100%', display: 'flex', flexDirection: 'column', flexShrink: 0, overflow: 'hidden', position: 'relative', zIndex: 3 }}>
         {/* Ambient Motion Particles */}
         <div className="sidebar-particle-container">
           <div className="particle-speck speck-1"></div>
@@ -1544,10 +1547,10 @@ export default function App() {
         </div>
 
         {/* Brand Emblem & Logo Presentation */}
-        <div style={{ padding: '16px 16px 12px 16px', zIndex: 1 }}>
-          <div className="guptha-emblem-card" onClick={() => setActiveTab('employees')} title="Guptha Offset Printers - HRMS" style={{ padding: '14px 16px', borderRadius: '14px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div style={{ width: '52px', height: '42px', borderRadius: '8px', background: '#FFFFFF', padding: '3px', border: '1px solid rgba(255, 255, 255, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.2)' }}>
+        <div style={{ padding: '10px 14px 8px 14px', flexShrink: 0, zIndex: 1 }}>
+          <div className="guptha-emblem-card" onClick={() => setActiveTab('employees')} title="Guptha Offset Printers - HRMS" style={{ padding: '9px 12px', borderRadius: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div style={{ width: '42px', height: '34px', borderRadius: '7px', background: '#FFFFFF', padding: '2px', border: '1px solid rgba(255, 255, 255, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.2)' }}>
                 <img
                   src={`${import.meta.env.BASE_URL}logo.jpg`}
                   alt="Guptha Offset Printers Logo"
@@ -1555,39 +1558,37 @@ export default function App() {
                 />
               </div>
               <div style={{ overflow: 'hidden' }}>
-                <div style={{ fontSize: '1.05rem', fontWeight: 900, color: '#FFFFFF', letterSpacing: '-0.02em', lineHeight: 1.15, textTransform: 'uppercase' }}>
+                <div style={{ fontSize: '0.96rem', fontWeight: 900, color: '#FFFFFF', letterSpacing: '-0.02em', lineHeight: 1.15, textTransform: 'uppercase' }}>
                   GUPTHA <span style={{ color: '#4ADE80' }}>OFFSET</span>
                 </div>
-                <div style={{ fontSize: '0.65rem', color: '#BAE6FD', fontWeight: 800, letterSpacing: '0.04em', textTransform: 'uppercase', marginTop: '2px' }}>
+                <div style={{ fontSize: '0.6rem', color: '#BAE6FD', fontWeight: 800, letterSpacing: '0.04em', textTransform: 'uppercase', marginTop: '1px' }}>
                   PRINTERS & PACKAGING
                 </div>
               </div>
             </div>
-            
-            
           </div>
         </div>
 
         {/* Refined Executive Divider */}
-        <div style={{ height: '1px', background: 'rgba(255, 255, 255, 0.1)', margin: '0 16px', zIndex: 1 }}></div>
+        <div style={{ height: '1px', background: 'rgba(255, 255, 255, 0.1)', margin: '0 14px', flexShrink: 0, zIndex: 1 }}></div>
 
         {/* Current User Profile Card */}
-        <div style={{ margin: '14px 16px 8px 16px', zIndex: 1 }}>
+        <div style={{ margin: '8px 14px 4px 14px', flexShrink: 0, zIndex: 1 }}>
           <div style={{
-            padding: '12px 14px',
+            padding: '8px 11px',
             background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(0, 168, 204, 0.08) 100%)',
-            borderRadius: '14px',
+            borderRadius: '12px',
             border: '1px solid rgba(125, 211, 252, 0.22)',
             boxShadow: '0 6px 16px rgba(0, 0, 0, 0.18)',
             display: 'flex',
             alignItems: 'center',
-            gap: '12px'
+            gap: '10px'
           }}>
             <div style={{ position: 'relative', flexShrink: 0 }}>
               <div style={{
-                width: '42px',
-                height: '42px',
-                borderRadius: '11px',
+                width: '36px',
+                height: '36px',
+                borderRadius: '10px',
                 background: user.role === 'super_admin'
                   ? 'linear-gradient(135deg, #0EA5E9 0%, #0D9488 100%)'
                   : 'linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%)',
@@ -1596,7 +1597,7 @@ export default function App() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontWeight: 800,
-                fontSize: '0.95rem',
+                fontSize: '0.86rem',
                 letterSpacing: '0.03em',
                 border: '1px solid rgba(255, 255, 255, 0.25)',
                 boxShadow: '0 3px 10px rgba(14, 165, 233, 0.35)'
@@ -1609,8 +1610,8 @@ export default function App() {
                   position: 'absolute',
                   bottom: '-2px',
                   right: '-2px',
-                  width: '11px',
-                  height: '11px',
+                  width: '10px',
+                  height: '10px',
                   borderRadius: '50%',
                   background: '#22C55E',
                   border: '2px solid #0F263D',
@@ -1621,19 +1622,19 @@ export default function App() {
 
             <div style={{ overflow: 'hidden', flex: 1, minWidth: 0 }}>
               <div style={{
-                fontSize: '0.88rem',
+                fontSize: '0.84rem',
                 fontWeight: 700,
                 color: '#FFFFFF',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
                 overflow: 'hidden',
-                lineHeight: 1.25
+                lineHeight: 1.2
               }}>
                 {user.name}
               </div>
 
               <div style={{
-                fontSize: '0.72rem',
+                fontSize: '0.68rem',
                 color: '#94A3B8',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis',
@@ -1643,20 +1644,20 @@ export default function App() {
                 @{user.username}
               </div>
 
-              <div style={{ marginTop: '5px' }}>
+              <div style={{ marginTop: '3px' }}>
                 <span style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '4px',
-                  fontSize: '0.68rem',
-                  padding: '2px 8px',
+                  fontSize: '0.64rem',
+                  padding: '1px 7px',
                   borderRadius: '6px',
                   background: user.role === 'super_admin' ? 'rgba(14, 165, 233, 0.2)' : 'rgba(20, 184, 166, 0.2)',
                   color: user.role === 'super_admin' ? '#7DD3FC' : '#5EEAD4',
                   fontWeight: 700,
                   border: user.role === 'super_admin' ? '1px solid rgba(56, 189, 248, 0.35)' : '1px solid rgba(45, 212, 191, 0.35)'
                 }}>
-                  <ShieldCheck size={11} />
+                  <ShieldCheck size={10} />
                   {user.role === 'super_admin' ? 'Super Admin' : 'Sub-Admin'}
                 </span>
               </div>
@@ -1665,7 +1666,7 @@ export default function App() {
         </div>
 
         {/* Executive Navigation Groupings with Professional Vector Icons */}
-        <div className="sidebar-nav-scroll" style={{ flex: 1, padding: '6px 12px', display: 'flex', flexDirection: 'column', gap: '3px', overflowY: 'auto', zIndex: 1 }}>
+        <div className="sidebar-nav-scroll" style={{ flex: 1, minHeight: 0, padding: '2px 10px 6px 10px', display: 'flex', flexDirection: 'column', gap: '2px', overflowY: 'auto', zIndex: 1 }}>
           
           {/* Workspace: Visible only for Super Admin who has Overview */}
           {user?.role === 'super_admin' && (
@@ -1693,7 +1694,7 @@ export default function App() {
           {/* Workforce & Shifts: Only show category header if at least one sub-item is permitted */}
           {(user?.role === 'super_admin' || hasPerm('attendance_tracking') || hasPerm('leave_cl_balance')) && (
             <>
-              <div className="nav-section-title" style={{ marginTop: '6px' }}>
+              <div className="nav-section-title" style={{ marginTop: '2px' }}>
                 <span>Workforce & Shifts</span>
               </div>
 
@@ -1757,7 +1758,7 @@ export default function App() {
           {/* Financials & Reports: Only show category header if at least one sub-item is permitted */}
           {(user?.role === 'super_admin' || hasPerm('payroll_management') || hasPerm('reports_and_slips')) && (
             <>
-              <div className="nav-section-title" style={{ marginTop: '6px' }}>
+              <div className="nav-section-title" style={{ marginTop: '2px' }}>
                 <span>Financials & Reports</span>
               </div>
 
@@ -1805,7 +1806,7 @@ export default function App() {
           {/* Super Admin Access Control Panel */}
           {user?.role === 'super_admin' && (
             <>
-              <div className="nav-section-title" style={{ marginTop: '6px' }}>
+              <div className="nav-section-title" style={{ marginTop: '2px' }}>
                 <span>Governance</span>
               </div>
               <button
@@ -1823,7 +1824,7 @@ export default function App() {
         </div>
 
         {/* Sidebar Footer Logout */}
-        <div style={{ padding: '14px', borderTop: '1px solid rgba(255, 255, 255, 0.1)', background: 'rgba(9, 20, 35, 0.55)', zIndex: 1 }}>
+        <div style={{ padding: '10px 14px', flexShrink: 0, borderTop: '1px solid rgba(255, 255, 255, 0.1)', background: 'rgba(9, 20, 35, 0.55)', zIndex: 1 }}>
           <button
             onClick={handleLogout}
             style={{
@@ -1857,11 +1858,11 @@ export default function App() {
       </div>
 
       {/* ================= RIGHT MAIN CONTENT AREA ================= */}
-      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', position: 'relative', zIndex: 2 }}>
-        <div style={{ position: 'sticky', top: 0, zIndex: 20 }}>
-          {/* Official GUPTHA OFFSET PRINTERS Corporate Info Ribbon */}
-          <div style={{
-            background: 'linear-gradient(90deg, #10263D 0%, #0D2461 40%, #176B73 80%, #00A8CC 100%)',
+      <div style={{ flex: 1, minWidth: 0, height: '100%', display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative', zIndex: 2 }}>
+        {/* Official GUPTHA OFFSET PRINTERS Corporate Info Ribbon */}
+        <div style={{
+          flexShrink: 0,
+          background: 'linear-gradient(90deg, #10263D 0%, #0D2461 40%, #176B73 80%, #00A8CC 100%)',
           color: '#FFFFFF',
           padding: '9px 28px',
           display: 'flex',
@@ -1892,7 +1893,7 @@ export default function App() {
         </div>
 
         {/* Top Control Bar with Quick Access */}
-        <div style={{ padding: '14px 24px', background: 'rgba(255, 255, 255, 0.94)', backdropFilter: 'blur(8px)', borderBottom: '1px solid #D7DEE4', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', boxShadow: '0 1px 3px rgba(16, 38, 61, 0.04)', position: 'relative', zIndex: 2 }}>
+        <div style={{ flexShrink: 0, padding: '12px 24px', background: 'rgba(255, 255, 255, 0.94)', backdropFilter: 'blur(8px)', borderBottom: '1px solid #D7DEE4', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', boxShadow: '0 1px 3px rgba(16, 38, 61, 0.04)', position: 'relative', zIndex: 2 }}>
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '14px', flex: '1 1 auto', minWidth: 0 }}>
             {/* Active Employee Display */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: '#F5F8FC', padding: '6px 14px', borderRadius: '10px', border: '1px solid #E2EAF2' }}>
@@ -1992,15 +1993,14 @@ export default function App() {
 
         {/* Global Notification banner */}
         {notification && (
-          <div style={{ background: '#ECFDF5', color: '#065F46', borderBottom: '1px solid #A7F3D0', padding: '10px 24px', fontWeight: 700, fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ flexShrink: 0, background: '#ECFDF5', color: '#065F46', borderBottom: '1px solid #A7F3D0', padding: '10px 24px', fontWeight: 700, fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
             <CheckCircle size={18} />
             <span>{notification}</span>
           </div>
         )}
-        </div>
 
         {/* Main Body */}
-        <div style={{ padding: '22px 24px 48px 24px', flex: 1, position: 'relative', zIndex: 2 }}>
+        <div ref={mainScrollRef} style={{ padding: '22px 24px 48px 24px', flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden', position: 'relative', zIndex: 2 }}>
           {/* TAB: EXECUTIVE OVERVIEW DASHBOARD (STRICTLY SUPER ADMIN ONLY) */}
           {activeTab === 'overview' && user?.role === 'super_admin' && (
             <div className="theme-overview" style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '20px' }}>
