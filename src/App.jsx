@@ -40,7 +40,7 @@ import {
 } from 'lucide-react';
 import { generateMonthlyAttendancePDF, generateSalarySlipPDF } from './utils/pdfGenerator';
 
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const DEFAULT_PERMISSIONS = [
   { id: 'attendance_tracking', label: 'Attendance & Workforce Module', desc: 'Employees directory, daily punches, breaks, and monthly register' },
@@ -88,13 +88,13 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('overview');
 
   // Executive Dashboard Overview State
-  const [dashboardOverview, setDashboardOverview] = useState(DEFAULT_STANDALONE_DASHBOARD);
+  const [dashboardOverview, setDashboardOverview] = useState(null);
   const [loadingOverview, setLoadingOverview] = useState(false);
   const [overviewDrilldownModal, setOverviewDrilldownModal] = useState(null); // 'total_employees' | 'present_today' | null
   const [showFullDayAttendance, setShowFullDayAttendance] = useState(false); // toggle inline full current day attendance table
 
   // Shared Data States
-  const [employees, setEmployees] = useState(DEFAULT_STANDALONE_EMPLOYEES);
+  const [employees, setEmployees] = useState([]);
   const [selectedEmp, setSelectedEmp] = useState('');
   const [selectedMonth, setSelectedMonth] = useState('2026-10');
   const [searchEmployeeQuery, setSearchEmployeeQuery] = useState('');
@@ -401,7 +401,7 @@ export default function App() {
   const [loadingAttendance, setLoadingAttendance] = useState(false);
 
   // Sub Admins (Super Admin only)
-  const [adminsList, setAdminsList] = useState(DEFAULT_STANDALONE_ADMINS);
+  const [adminsList, setAdminsList] = useState([]);
   const [newAdmin, setNewAdmin] = useState({ username: '', password: '', name: '', permissions: [] });
   const [newAdminErrors, setNewAdminErrors] = useState({});
   const [editingAdmin, setEditingAdmin] = useState(null);
@@ -550,45 +550,54 @@ export default function App() {
     setUser(null);
   };
 
-  // Fetch initial employee list (with robust standalone fallback)
+  // Fetch live employee list from MS SQL Server backend
   const fetchEmployees = async () => {
+    if (!token) return [];
     try {
       const res = await fetch(`${API_BASE}/employees`, {
         headers: { Authorization: `Bearer ${token}` }
       });
+      if (res.status === 401 || res.status === 403) {
+        handleLogout();
+        return [];
+      }
       if (res.ok) {
         const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          setEmployees(data);
-          return;
-        }
+        const list = Array.isArray(data) ? data : [];
+        setEmployees(list);
+        return list;
       }
     } catch (e) {
-      console.warn('Backend not connected or offline, using standalone frontend dataset:', e);
+      console.error('Failed to fetch employees from backend:', e);
     }
-    setEmployees(DEFAULT_STANDALONE_EMPLOYEES);
+    return null;
   };
 
-  // Fetch Executive Dashboard Overview (with robust standalone fallback)
+  // Fetch Executive Dashboard Overview from MS SQL Server backend
   const fetchDashboardOverview = async () => {
+    if (!token) return null;
     setLoadingOverview(true);
     try {
       const res = await fetch(`${API_BASE}/dashboard/overview`, {
         headers: { Authorization: `Bearer ${token}` }
       });
+      if (res.status === 401 || res.status === 403) {
+        handleLogout();
+        return null;
+      }
       if (res.ok) {
         const data = await res.json();
         if (data && data.stats) {
           setDashboardOverview(data);
-          return;
+          return data;
         }
       }
     } catch (e) {
-      console.warn('Using standalone dashboard telemetry:', e);
+      console.error('Failed to fetch dashboard overview from backend:', e);
     } finally {
       setLoadingOverview(false);
     }
-    setDashboardOverview(DEFAULT_STANDALONE_DASHBOARD);
+    return null;
   };
 
   // Fetch Monthly Attendance for chosen employee & month
@@ -615,21 +624,21 @@ export default function App() {
 
   // Fetch Sub Admins
   const fetchAdmins = async () => {
+    if (!token) return;
     try {
       const res = await fetch(`${API_BASE}/admins`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
         const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
+        if (Array.isArray(data)) {
           setAdminsList(data);
           return;
         }
       }
     } catch (e) {
-      console.warn('Using standalone sub-admins list:', e);
+      console.warn('Failed to fetch sub-admins:', e);
     }
-    setAdminsList(DEFAULT_STANDALONE_ADMINS);
   };
 
   // Fetch Biometric Devices & Raw Punches
@@ -861,6 +870,7 @@ export default function App() {
       setAttendanceAdjustmentModal(null);
       setAttendanceRemarksError('');
       fetchAttendance();
+      fetchDashboardOverview();
     } catch (err) {
       triggerAlertModal('Error', err.message);
     }
@@ -1106,6 +1116,7 @@ export default function App() {
         if (res.ok) {
           triggerNotify(`Excel Import Complete! Processed ${data.importedCount} employees.`);
           fetchEmployees();
+          fetchDashboardOverview();
         } else {
           triggerAlertModal('Import Error', data.error || 'Failed to import employee records');
         }
@@ -1144,6 +1155,7 @@ export default function App() {
       setEditingEmp(null);
       setEditEmpErrors({});
       fetchEmployees();
+      fetchDashboardOverview();
       if (profileModalEmp && profileModalEmp.emp_code === editingEmp.emp_code) {
         setProfileModalEmp({ ...profileModalEmp, ...editFormData });
       }
@@ -1210,6 +1222,7 @@ export default function App() {
           if (res.ok) {
             triggerNotify(`Employee ${emp.name} is now ${newStatus}`);
             fetchEmployees();
+            fetchDashboardOverview();
             if (profileModalEmp && profileModalEmp.emp_code === emp.emp_code) {
               setProfileModalEmp({ ...profileModalEmp, status: newStatus });
             }
@@ -1245,6 +1258,7 @@ export default function App() {
               setEditingEmp(null);
             }
             fetchEmployees();
+            fetchDashboardOverview();
           }
         } catch (e) {
           console.error(e);
@@ -1396,7 +1410,7 @@ export default function App() {
             <div style={{ position: 'relative', zIndex: 2 }}>
               <div className="brand-emblem-badge">
                 <img
-                  src="/logo.jpg"
+                  src={`${import.meta.env.BASE_URL}logo.jpg`}
                   alt="Guptha Offset Printers Logo"
                   style={{ width: '44px', height: '44px', borderRadius: '8px', objectFit: 'contain' }}
                 />
@@ -1531,7 +1545,7 @@ export default function App() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <div style={{ width: '52px', height: '42px', borderRadius: '8px', background: '#FFFFFF', padding: '3px', border: '1px solid rgba(255, 255, 255, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.2)' }}>
                 <img
-                  src="/logo.jpg"
+                  src={`${import.meta.env.BASE_URL}logo.jpg`}
                   alt="Guptha Offset Printers Logo"
                   style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
                 />
@@ -1658,6 +1672,7 @@ export default function App() {
               <button
                 onClick={() => {
                   setActiveTab('overview');
+                  fetchEmployees();
                   fetchDashboardOverview();
                 }}
                 className={`nav-executive-btn nav-overview ${activeTab === 'overview' ? 'active' : ''}`}
@@ -1680,7 +1695,10 @@ export default function App() {
 
               {(user?.role === 'super_admin' || hasPerm('attendance_tracking')) && (
                 <button
-                  onClick={() => setActiveTab('employees')}
+                  onClick={() => {
+                    setActiveTab('employees');
+                    fetchEmployees();
+                  }}
                   className={`nav-executive-btn nav-employees ${activeTab === 'employees' ? 'active' : ''}`}
                 >
                   <span className="active-pillar"></span>
@@ -2222,9 +2240,9 @@ export default function App() {
                                 borderRadius: '20px',
                                 fontSize: '0.75rem',
                                 fontWeight: 700,
-                                background: row.status === 'Present' || row.status === 'Half Day' ? '#EEF9F0' : row.status === 'Leave' ? '#FEF3C7' : '#FFF1F2',
-                                color: row.status === 'Present' || row.status === 'Half Day' ? '#2F993E' : row.status === 'Leave' ? '#D97706' : '#BE123C',
-                                border: `1px solid ${row.status === 'Present' || row.status === 'Half Day' ? '#C2E8C7' : row.status === 'Leave' ? '#FDE68A' : '#FECDD3'}`
+                                background: (row.status === 'Present' || row.status === 'Half Day') ? '#EEF9F0' : row.status === 'Leave' ? '#FEF3C7' : (row.status === 'Holiday' || row.status === 'Sunday' || row.status === 'Not Marked') ? '#F1F5F9' : '#FFF1F2',
+                                color: (row.status === 'Present' || row.status === 'Half Day') ? '#2F993E' : row.status === 'Leave' ? '#D97706' : (row.status === 'Holiday' || row.status === 'Sunday' || row.status === 'Not Marked') ? '#475569' : '#BE123C',
+                                border: `1px solid ${(row.status === 'Present' || row.status === 'Half Day') ? '#C2E8C7' : row.status === 'Leave' ? '#FDE68A' : (row.status === 'Holiday' || row.status === 'Sunday' || row.status === 'Not Marked') ? '#CBD5E1' : '#FECDD3'}`
                               }}>
                                 {row.status === 'Leave' ? 'On leave' : row.status}
                               </span>
@@ -2401,12 +2419,13 @@ export default function App() {
                   {/* Onboard New Employee Button (Super Admin Only) */}
                   {user?.role === 'super_admin' && (
                   <button
-                    onClick={() => {
-                      const maxNum = employees.reduce((max, e) => {
+                    onClick={async () => {
+                      const latestEmps = (await fetchEmployees()) || employees;
+                      const maxNum = latestEmps.reduce((max, e) => {
                         const m = /^EMP(\d+)$/i.exec(e.emp_code || '');
                         return m ? Math.max(max, parseInt(m[1], 10)) : max;
                       }, 100);
-                      const nextCodeNum = Math.max(employees.length + 101, maxNum + 1);
+                      const nextCodeNum = Math.max(latestEmps.length + 101, maxNum + 1);
                       setOnboardingData({
                         emp_code: `EMP${nextCodeNum}`,
                         name: '',
@@ -4979,7 +4998,8 @@ export default function App() {
 
                   triggerNotify(`Employee ${payload.name} (${payload.emp_code}) onboarded successfully!`);
                   setShowOnboardingModal(false);
-                  fetchEmployees();
+                  await fetchEmployees();
+                  await fetchDashboardOverview();
                   setSelectedEmp(payload.emp_code);
                 } catch (err) {
                   alert(err.message);
