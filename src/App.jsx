@@ -1,7 +1,7 @@
 import { ParticleBackground } from './ParticleBackground';
 import { DEFAULT_STANDALONE_EMPLOYEES, DEFAULT_STANDALONE_DASHBOARD, DEFAULT_STANDALONE_ADMINS } from './mockData';
 import * as XLSX from 'xlsx';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Users,
   Clock,
@@ -86,6 +86,13 @@ export default function App() {
 
   // Active Navigation Tab
   const [activeTab, setActiveTab] = useState('overview');
+  const mainScrollRef = useRef(null);
+
+  useEffect(() => {
+    if (mainScrollRef.current) {
+      mainScrollRef.current.scrollTop = 0;
+    }
+  }, [activeTab]);
 
   // Executive Dashboard Overview State
   const [dashboardOverview, setDashboardOverview] = useState(null);
@@ -1528,10 +1535,10 @@ export default function App() {
   }
 
   return (
-    <div className="workspace-grid-bg" style={{ display: 'flex', minHeight: '100vh', position: 'relative' }}>
+    <div className="workspace-grid-bg" style={{ display: 'flex', position: 'relative' }}>
       <ParticleBackground />
       {/* ================= LEFT SIDEBAR (GUPTHA OFFSET PRINTERS BESPOKE EXECUTIVE SUITE) ================= */}
-      <div className="dark-sidebar" style={{ width: '280px', display: 'flex', flexDirection: 'column', flexShrink: 0, position: 'relative', zIndex: 3 }}>
+      <div className="dark-sidebar" style={{ width: '280px', height: '100%', display: 'flex', flexDirection: 'column', flexShrink: 0, overflow: 'hidden', position: 'relative', zIndex: 3 }}>
         {/* Ambient Motion Particles */}
         <div className="sidebar-particle-container">
           <div className="particle-speck speck-1"></div>
@@ -1661,7 +1668,7 @@ export default function App() {
         </div>
 
         {/* Executive Navigation Groupings with Professional Vector Icons */}
-        <div className="sidebar-nav-scroll" style={{ flex: 1, padding: '6px 12px', display: 'flex', flexDirection: 'column', gap: '3px', overflowY: 'auto', zIndex: 1 }}>
+        <div className="sidebar-nav-scroll" style={{ flex: 1, minHeight: 0, padding: '6px 12px', display: 'flex', flexDirection: 'column', gap: '3px', overflowY: 'auto', zIndex: 1 }}>
           
           {/* Workspace: Visible only for Super Admin who has Overview */}
           {user?.role === 'super_admin' && (
@@ -1819,7 +1826,7 @@ export default function App() {
         </div>
 
         {/* Sidebar Footer Logout */}
-        <div style={{ padding: '14px', borderTop: '1px solid rgba(255, 255, 255, 0.1)', background: 'rgba(9, 20, 35, 0.55)', zIndex: 1 }}>
+        <div style={{ padding: '14px', flexShrink: 0, borderTop: '1px solid rgba(255, 255, 255, 0.1)', background: 'rgba(9, 20, 35, 0.55)', zIndex: 1 }}>
           <button
             onClick={handleLogout}
             style={{
@@ -1853,9 +1860,10 @@ export default function App() {
       </div>
 
       {/* ================= RIGHT MAIN CONTENT AREA ================= */}
-      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', height: '100vh', overflowY: 'auto', position: 'relative', zIndex: 2 }}>
+      <div style={{ flex: 1, minWidth: 0, height: '100%', display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative', zIndex: 2 }}>
         {/* Official GUPTHA OFFSET PRINTERS Corporate Info Ribbon */}
         <div style={{
+          flexShrink: 0,
           background: 'linear-gradient(90deg, #10263D 0%, #0D2461 40%, #176B73 80%, #00A8CC 100%)',
           color: '#FFFFFF',
           padding: '9px 28px',
@@ -1887,7 +1895,7 @@ export default function App() {
         </div>
 
         {/* Top Control Bar with Quick Access */}
-        <div style={{ padding: '14px 24px', background: 'rgba(255, 255, 255, 0.94)', backdropFilter: 'blur(8px)', borderBottom: '1px solid #D7DEE4', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', boxShadow: '0 1px 3px rgba(16, 38, 61, 0.04)', position: 'relative', zIndex: 2 }}>
+        <div style={{ flexShrink: 0, padding: '14px 24px', background: 'rgba(255, 255, 255, 0.94)', backdropFilter: 'blur(8px)', borderBottom: '1px solid #D7DEE4', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', boxShadow: '0 1px 3px rgba(16, 38, 61, 0.04)', position: 'relative', zIndex: 2 }}>
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '14px', flex: '1 1 auto', minWidth: 0 }}>
             {/* Active Employee Display */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: '#F5F8FC', padding: '6px 14px', borderRadius: '10px', border: '1px solid #E2EAF2' }}>
@@ -1987,14 +1995,14 @@ export default function App() {
 
         {/* Global Notification banner */}
         {notification && (
-          <div style={{ background: '#ECFDF5', color: '#065F46', borderBottom: '1px solid #A7F3D0', padding: '10px 24px', fontWeight: 700, fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ flexShrink: 0, background: '#ECFDF5', color: '#065F46', borderBottom: '1px solid #A7F3D0', padding: '10px 24px', fontWeight: 700, fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
             <CheckCircle size={18} />
             <span>{notification}</span>
           </div>
         )}
 
         {/* Main Body */}
-        <div style={{ padding: '22px 24px', flex: 1, position: 'relative', zIndex: 2 }}>
+        <div ref={mainScrollRef} style={{ padding: '22px 24px 48px 24px', flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden', position: 'relative', zIndex: 2 }}>
           {/* TAB: EXECUTIVE OVERVIEW DASHBOARD (STRICTLY SUPER ADMIN ONLY) */}
           {activeTab === 'overview' && user?.role === 'super_admin' && (
             <div className="theme-overview" style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -4106,7 +4114,7 @@ export default function App() {
           {/* Edit / Adjust Payroll & Deductions Modal */}
           {editingPayrollModal && payrollPreview && (
             <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(15, 23, 42, 0.55)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: '20px' }}>
-              <div className="glass-panel modal-animate-in" style={{ width: '100%', maxWidth: '520px', background: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: '14px', boxShadow: '0 20px 45px rgba(15, 23, 42, 0.18)', overflow: 'hidden' }}>
+              <div className="glass-panel modal-animate-in" style={{ width: '100%', maxWidth: '520px', maxHeight: '90vh', overflowY: 'auto', background: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: '14px', boxShadow: '0 20px 45px rgba(15, 23, 42, 0.18)' }}>
                 <div style={{ padding: '18px 24px', background: '#F0FDF4', borderBottom: '1px solid #BBF7D0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <Edit2 size={18} color="#059669" />
@@ -4262,7 +4270,7 @@ export default function App() {
           {/* Quick Modal for Adjusting Employee CL Balance */}
           {editingClEmp && (
             <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(15, 23, 42, 0.55)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: '20px' }}>
-              <div className="glass-panel modal-animate-in" style={{ width: '100%', maxWidth: '440px', background: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: '14px', boxShadow: '0 20px 45px rgba(15, 23, 42, 0.18)', overflow: 'hidden' }}>
+              <div className="glass-panel modal-animate-in" style={{ width: '100%', maxWidth: '440px', maxHeight: '90vh', overflowY: 'auto', background: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: '14px', boxShadow: '0 20px 45px rgba(15, 23, 42, 0.18)' }}>
                 <div style={{ padding: '18px 22px', background: '#FFFBEB', borderBottom: '1px solid #FDE68A', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <Coffee size={18} color="#D97706" />
@@ -6640,7 +6648,7 @@ export default function App() {
       {/* ================= ADD/EDIT COMPANY HOLIDAY MODAL (SUPER ADMIN ONLY) ================= */}
       {holidayModal && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(15, 23, 42, 0.55)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10000, padding: '20px' }}>
-          <div className="glass-panel modal-animate-in" style={{ width: '100%', maxWidth: '540px', background: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: '14px', overflow: 'hidden', boxShadow: '0 20px 45px rgba(15, 23, 42, 0.2)' }}>
+          <div className="glass-panel modal-animate-in" style={{ width: '100%', maxWidth: '540px', maxHeight: '90vh', overflowY: 'auto', background: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: '14px', boxShadow: '0 20px 45px rgba(15, 23, 42, 0.2)' }}>
             <div style={{ padding: '18px 22px', borderBottom: '1px solid #E2E8F0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <Calendar size={20} color="#1E40AF" />
@@ -6741,7 +6749,7 @@ export default function App() {
       {/* ================= MANUAL BIOMETRIC PUNCH & ATTENDANCE ADJUSTMENT MODAL ================= */}
       {attendanceAdjustmentModal && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(15, 23, 42, 0.55)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10000, padding: '20px' }}>
-          <div className="glass-panel modal-animate-in" style={{ width: '100%', maxWidth: '580px', background: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: '14px', overflow: 'hidden', boxShadow: '0 20px 45px rgba(15, 23, 42, 0.2)' }}>
+          <div className="glass-panel modal-animate-in" style={{ width: '100%', maxWidth: '580px', maxHeight: '90vh', overflowY: 'auto', background: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: '14px', boxShadow: '0 20px 45px rgba(15, 23, 42, 0.2)' }}>
             <div style={{ padding: '18px 22px', borderBottom: '1px solid #E2E8F0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0F172A' }}>Adjust Daily Biometric Record</h3>
