@@ -1,7 +1,7 @@
 import { ParticleBackground } from './ParticleBackground';
 import { DEFAULT_STANDALONE_EMPLOYEES, DEFAULT_STANDALONE_DASHBOARD, DEFAULT_STANDALONE_ADMINS } from './mockData';
 import * as XLSX from 'xlsx';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Users,
   Clock,
@@ -86,12 +86,9 @@ export default function App() {
 
   // Active Navigation Tab
   const [activeTab, setActiveTab] = useState('overview');
-  const mainScrollRef = useRef(null);
 
   useEffect(() => {
-    if (mainScrollRef.current) {
-      mainScrollRef.current.scrollTop = 0;
-    }
+    window.scrollTo(0, 0);
   }, [activeTab]);
 
   // Executive Dashboard Overview State
@@ -1535,10 +1532,10 @@ export default function App() {
   }
 
   return (
-    <div className="workspace-grid-bg" style={{ display: 'flex', position: 'relative' }}>
+    <div className="workspace-grid-bg" style={{ display: 'flex', minHeight: '100vh', position: 'relative' }}>
       <ParticleBackground />
       {/* ================= LEFT SIDEBAR (GUPTHA OFFSET PRINTERS BESPOKE EXECUTIVE SUITE) ================= */}
-      <div className="dark-sidebar" style={{ width: '280px', height: '100%', display: 'flex', flexDirection: 'column', flexShrink: 0, overflow: 'hidden', position: 'relative', zIndex: 3 }}>
+      <div className="dark-sidebar" style={{ width: '280px', display: 'flex', flexDirection: 'column', flexShrink: 0, position: 'relative', zIndex: 3 }}>
         {/* Ambient Motion Particles */}
         <div className="sidebar-particle-container">
           <div className="particle-speck speck-1"></div>
@@ -1668,7 +1665,7 @@ export default function App() {
         </div>
 
         {/* Executive Navigation Groupings with Professional Vector Icons */}
-        <div className="sidebar-nav-scroll" style={{ flex: 1, minHeight: 0, padding: '6px 12px', display: 'flex', flexDirection: 'column', gap: '3px', overflowY: 'auto', zIndex: 1 }}>
+        <div className="sidebar-nav-scroll" style={{ flex: 1, padding: '6px 12px', display: 'flex', flexDirection: 'column', gap: '3px', overflowY: 'auto', zIndex: 1 }}>
           
           {/* Workspace: Visible only for Super Admin who has Overview */}
           {user?.role === 'super_admin' && (
@@ -1826,7 +1823,7 @@ export default function App() {
         </div>
 
         {/* Sidebar Footer Logout */}
-        <div style={{ padding: '14px', flexShrink: 0, borderTop: '1px solid rgba(255, 255, 255, 0.1)', background: 'rgba(9, 20, 35, 0.55)', zIndex: 1 }}>
+        <div style={{ padding: '14px', borderTop: '1px solid rgba(255, 255, 255, 0.1)', background: 'rgba(9, 20, 35, 0.55)', zIndex: 1 }}>
           <button
             onClick={handleLogout}
             style={{
@@ -1860,11 +1857,11 @@ export default function App() {
       </div>
 
       {/* ================= RIGHT MAIN CONTENT AREA ================= */}
-      <div style={{ flex: 1, minWidth: 0, height: '100%', display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative', zIndex: 2 }}>
-        {/* Official GUPTHA OFFSET PRINTERS Corporate Info Ribbon */}
-        <div style={{
-          flexShrink: 0,
-          background: 'linear-gradient(90deg, #10263D 0%, #0D2461 40%, #176B73 80%, #00A8CC 100%)',
+      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', position: 'relative', zIndex: 2 }}>
+        <div style={{ position: 'sticky', top: 0, zIndex: 20 }}>
+          {/* Official GUPTHA OFFSET PRINTERS Corporate Info Ribbon */}
+          <div style={{
+            background: 'linear-gradient(90deg, #10263D 0%, #0D2461 40%, #176B73 80%, #00A8CC 100%)',
           color: '#FFFFFF',
           padding: '9px 28px',
           display: 'flex',
@@ -1895,7 +1892,7 @@ export default function App() {
         </div>
 
         {/* Top Control Bar with Quick Access */}
-        <div style={{ flexShrink: 0, padding: '14px 24px', background: 'rgba(255, 255, 255, 0.94)', backdropFilter: 'blur(8px)', borderBottom: '1px solid #D7DEE4', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', boxShadow: '0 1px 3px rgba(16, 38, 61, 0.04)', position: 'relative', zIndex: 2 }}>
+        <div style={{ padding: '14px 24px', background: 'rgba(255, 255, 255, 0.94)', backdropFilter: 'blur(8px)', borderBottom: '1px solid #D7DEE4', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', boxShadow: '0 1px 3px rgba(16, 38, 61, 0.04)', position: 'relative', zIndex: 2 }}>
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '14px', flex: '1 1 auto', minWidth: 0 }}>
             {/* Active Employee Display */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: '#F5F8FC', padding: '6px 14px', borderRadius: '10px', border: '1px solid #E2EAF2' }}>
@@ -1995,14 +1992,15 @@ export default function App() {
 
         {/* Global Notification banner */}
         {notification && (
-          <div style={{ flexShrink: 0, background: '#ECFDF5', color: '#065F46', borderBottom: '1px solid #A7F3D0', padding: '10px 24px', fontWeight: 700, fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ background: '#ECFDF5', color: '#065F46', borderBottom: '1px solid #A7F3D0', padding: '10px 24px', fontWeight: 700, fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
             <CheckCircle size={18} />
             <span>{notification}</span>
           </div>
         )}
+        </div>
 
         {/* Main Body */}
-        <div ref={mainScrollRef} style={{ padding: '22px 24px 48px 24px', flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden', position: 'relative', zIndex: 2 }}>
+        <div style={{ padding: '22px 24px 48px 24px', flex: 1, position: 'relative', zIndex: 2 }}>
           {/* TAB: EXECUTIVE OVERVIEW DASHBOARD (STRICTLY SUPER ADMIN ONLY) */}
           {activeTab === 'overview' && user?.role === 'super_admin' && (
             <div className="theme-overview" style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '20px' }}>
